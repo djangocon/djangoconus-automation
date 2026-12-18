@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.urls import include, path
 
 from config import __version__
-from config.views import email_preview_detail_view, email_preview_index_view, homepage_view
+from config.views import email_preview_detail_view, email_preview_index_view, homepage_view, version_txt_view
 from thunderdome.views import (
     bulk_set_state_view,
     grants_view,
@@ -39,6 +39,7 @@ admin.site.site_title = admin_header
 
 urlpatterns = [
     path("health/", include("health_check.urls")),
+    path("version.txt", version_txt_view),
     path("", homepage_view, name="home"),
     path("accounts/", include("allauth.urls")),
     path("admin/", admin.site.urls),
