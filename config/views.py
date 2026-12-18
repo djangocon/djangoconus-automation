@@ -2,7 +2,9 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import render
 from django.urls import reverse
+from django.views.decorators.http import require_GET
 
+from config import __version__
 from config.emails import EMAIL_PREVIEWS, get_preview
 from volunteers.permissions import can_view_volunteer_interest
 
@@ -115,3 +117,9 @@ def email_preview_detail_view(request: HttpRequest, slug: str) -> HttpResponse:
         "staff/email_preview_detail.html",
         {"preview": preview, "rendered": rendered, "previews": EMAIL_PREVIEWS, "view": view},
     )
+
+
+@require_GET
+def version_txt_view(request: HttpRequest) -> HttpResponse:
+    """Plain-text version at /version.txt, which the workspace's `just check-versions` reads."""
+    return HttpResponse(__version__, content_type="text/plain")
